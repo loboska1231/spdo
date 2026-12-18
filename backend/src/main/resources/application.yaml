@@ -1,0 +1,11 @@
+spring:
+   application:
+      name: backend
+   datasource:
+      url: jdbc:postgresql://localhost:5432/db
+      username: sql
+      password: sql
+   jpa:
+      hibernate:
+         ddl-auto: update
+      show-sql: false
