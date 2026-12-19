@@ -1,18 +1,13 @@
 package org.spdo.backend.services;
 
-import org.spdo.backend.dtos.onResponse.*;
+import org.spdo.backend.dtos.response.*;
 
 import java.util.List;
 
 public interface MonitoringService {
-
-    DashboardResponseDto getDashboard();
-
-    List<MachineStatusResponseDto> getMachineStatuses();
-
-    List<TransitionResponseDto> getUpcomingTransitions();
-
-    List<QueueResponseDto> getQueue();
-
-    ResourceResponseDto getResourceStatus();
+    DashboardResponse getDashboard();
+    List<MachineStatusResponse> getMachineStatuses();
+    List<TransitionResponse> getUpcomingTransitions();
+    List<QueueResponse> getQueue();
+    ResourceResponse getResourceStatus(Integer lifecycleId);
 }

@@ -1,9 +1,9 @@
 package org.spdo.backend.controllers;
 
 import jakarta.validation.Valid;
-import org.spdo.backend.dtos.onRequest.ResourceRequestDto;
-import org.spdo.backend.dtos.onResponse.ResourceResponseDto;
-import org.spdo.backend.dtos.onResponse.ResourceValidationResponseDto;
+import org.spdo.backend.dtos.request.ResourceRequest;
+import org.spdo.backend.dtos.response.ResourceResponse;
+import org.spdo.backend.dtos.response.ResourceValidationResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,15 +11,15 @@ import org.springframework.web.bind.annotation.*;
 public interface ResourceController {
 
     @PutMapping("/employees")
-    ResponseEntity<ResourceResponseDto> updateAvailableEmployees(
-            @Valid @RequestBody ResourceRequestDto request
+    ResponseEntity<ResourceResponse> updateAvailableEmployees(
+            @Valid @RequestBody ResourceRequest request
     );
 
     @GetMapping
-    ResponseEntity<ResourceResponseDto> getResources();
+    ResponseEntity<ResourceResponse> getResources();
 
     @PostMapping("/validate/{lifecycleId}")
-    ResponseEntity<ResourceValidationResponseDto> validate(
+    ResponseEntity<ResourceValidationResponse> validate(
             @PathVariable Integer lifecycleId
     );
 }

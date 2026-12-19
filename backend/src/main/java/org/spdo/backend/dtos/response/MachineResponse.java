@@ -1,16 +1,15 @@
-package org.spdo.backend.dtos.onResponse;
+package org.spdo.backend.dtos.response;
 
 import org.spdo.backend.models.enums.MachineStatus;
 
 import java.time.Instant;
 
-public record MachineResponseDto(
+public record MachineResponse(
         Integer id,
         String name,
         MachineStatus status,
-        StageResponseDto currentStage,
+        String currentStage,
         Instant stageStartedAt,
         Instant expectedFinishAt,
         Integer lifecycleId
-) {
-}
+) {}

@@ -1,16 +1,11 @@
 package org.spdo.backend.services;
 
-import org.spdo.backend.dtos.onRequest.ResourceRequestDto;
-import org.spdo.backend.dtos.onResponse.ResourceResponseDto;
-import org.spdo.backend.dtos.onResponse.ResourceValidationResponseDto;
+import org.spdo.backend.dtos.request.ResourceRequest;
+import org.spdo.backend.dtos.response.ResourceResponse;
+import org.spdo.backend.dtos.response.ResourceValidationResponse;
 
 public interface ResourceService {
-
-    ResourceResponseDto updateAvailableEmployees(
-            ResourceRequestDto request
-    );
-
-    ResourceResponseDto getResources();
-
-    ResourceValidationResponseDto validate(Integer lifecycleId);
+    ResourceResponse updateAvailableEmployees(Integer lifecycleId, ResourceRequest request);
+    ResourceResponse getResources(Integer lifecycleId);
+    ResourceValidationResponse validate(Integer lifecycleId);
 }

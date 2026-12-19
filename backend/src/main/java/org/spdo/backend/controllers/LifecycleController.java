@@ -1,10 +1,10 @@
 package org.spdo.backend.controllers;
 
 import jakarta.validation.Valid;
-import org.spdo.backend.dtos.onRequest.LifecycleRequestDto;
-import org.spdo.backend.dtos.onRequest.StageRequestDto;
-import org.spdo.backend.dtos.onResponse.LifecycleResponseDto;
-import org.spdo.backend.dtos.onResponse.StageResponseDto;
+import org.spdo.backend.dtos.request.LifecycleRequest;
+import org.spdo.backend.dtos.request.StageRequest;
+import org.spdo.backend.dtos.response.LifecycleResponse;
+import org.spdo.backend.dtos.response.StageResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,21 +14,21 @@ import java.util.Optional;
 @RequestMapping("/api/v1/lifecycles")
 public interface LifecycleController {
     @PostMapping
-    ResponseEntity<LifecycleResponseDto> create(
-            @Valid @RequestBody LifecycleRequestDto request
+    ResponseEntity<LifecycleResponse> create(
+            @Valid @RequestBody LifecycleRequest request
     );
 
     @GetMapping
-    ResponseEntity<List<LifecycleResponseDto>> findAll();
+    ResponseEntity<List<LifecycleResponse>> findAll();
 
     @GetMapping("/{id}")
-    ResponseEntity<Optional<LifecycleResponseDto>> findById(
+    ResponseEntity<Optional<LifecycleResponse>> findById(
             @PathVariable Integer id
     );
     @PutMapping("/{id}")
-    ResponseEntity<Optional<LifecycleResponseDto>> update(
+    ResponseEntity<Optional<LifecycleResponse>> update(
             @PathVariable Integer id,
-            @Valid @RequestBody LifecycleRequestDto request
+            @Valid @RequestBody LifecycleRequest request
     );
     @DeleteMapping("/{id}")
     ResponseEntity<Void> delete(
@@ -36,16 +36,16 @@ public interface LifecycleController {
     );
 
     @PostMapping("/{id}/stages")
-    ResponseEntity<StageResponseDto> addStage(
+    ResponseEntity<StageResponse> addStage(
             @PathVariable Integer id,
-            @Valid @RequestBody StageRequestDto request
+            @Valid @RequestBody StageRequest request
     );
 
     @PutMapping("/{lifecycleId}/stages/{stageId}")
-    ResponseEntity<StageResponseDto> updateStage(
+    ResponseEntity<StageResponse> updateStage(
             @PathVariable Integer lifecycleId,
             @PathVariable Integer stageId,
-            @Valid @RequestBody StageRequestDto request
+            @Valid @RequestBody StageRequest request
     );
 
     @DeleteMapping("/{lifecycleId}/stages/{stageId}")

@@ -2,10 +2,10 @@ package org.spdo.backend.controllers.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.spdo.backend.controllers.LifecycleController;
-import org.spdo.backend.dtos.onRequest.LifecycleRequestDto;
-import org.spdo.backend.dtos.onRequest.StageRequestDto;
-import org.spdo.backend.dtos.onResponse.LifecycleResponseDto;
-import org.spdo.backend.dtos.onResponse.StageResponseDto;
+import org.spdo.backend.dtos.request.LifecycleRequest;
+import org.spdo.backend.dtos.request.StageRequest;
+import org.spdo.backend.dtos.response.LifecycleResponse;
+import org.spdo.backend.dtos.response.StageResponse;
 import org.spdo.backend.services.LifecycleService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,22 +18,22 @@ import java.util.Optional;
 public class LifecycleControllerImpl implements LifecycleController {
     private final LifecycleService lifecycleService;
     @Override
-    public ResponseEntity<LifecycleResponseDto> create(LifecycleRequestDto request) {
+    public ResponseEntity<LifecycleResponse> create(LifecycleRequest request) {
         return null;
     }
 
     @Override
-    public ResponseEntity<List<LifecycleResponseDto>> findAll() {
+    public ResponseEntity<List<LifecycleResponse>> findAll() {
         return null;
     }
 
     @Override
-    public ResponseEntity<Optional<LifecycleResponseDto>> findById(Integer id) {
+    public ResponseEntity<Optional<LifecycleResponse>> findById(Integer id) {
         return null;
     }
 
     @Override
-    public ResponseEntity<Optional<LifecycleResponseDto>> update(Integer id, LifecycleRequestDto request) {
+    public ResponseEntity<Optional<LifecycleResponse>> update(Integer id, LifecycleRequest request) {
         return null;
     }
 
@@ -43,12 +43,12 @@ public class LifecycleControllerImpl implements LifecycleController {
     }
 
     @Override
-    public ResponseEntity<StageResponseDto> addStage(Integer id, StageRequestDto request) {
+    public ResponseEntity<StageResponse> addStage(Integer id, StageRequest request) {
         return null;
     }
 
     @Override
-    public ResponseEntity<StageResponseDto> updateStage(Integer lifecycleId, Integer stageId, StageRequestDto request) {
+    public ResponseEntity<StageResponse> updateStage(Integer lifecycleId, Integer stageId, StageRequest request) {
         return null;
     }
 

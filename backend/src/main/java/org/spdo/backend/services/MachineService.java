@@ -1,29 +1,19 @@
 package org.spdo.backend.services;
 
-import org.spdo.backend.dtos.onRequest.MachineRequestDto;
-import org.spdo.backend.dtos.onResponse.MachineResponseDto;
-import org.spdo.backend.dtos.onResponse.StageHistoryResponseDto;
+
+import org.spdo.backend.dtos.request.MachineRequest;
+import org.spdo.backend.dtos.response.MachineResponse;
+import org.spdo.backend.dtos.response.StageHistoryResponse;
 
 import java.util.List;
 
 public interface MachineService {
-
-    MachineResponseDto create(MachineRequestDto request);
-
-    List<MachineResponseDto> getAll();
-
-    MachineResponseDto getById(Integer id);
-
-    MachineResponseDto update(
-            Integer id,
-            MachineRequestDto request
-    );
-
+    MachineResponse create(MachineRequest request);
+    List<MachineResponse> getAll();
+    MachineResponse getById(Integer id);
+    MachineResponse update(Integer id, MachineRequest request);
     void delete(Integer id);
-
-    MachineResponseDto deactivate(Integer id);
-
-    MachineResponseDto activate(Integer id);
-
-    List<StageHistoryResponseDto> getHistory(Integer id);
+    MachineResponse deactivate(Integer id);
+    MachineResponse activate(Integer id);
+    List<StageHistoryResponse> getHistory(Integer id);
 }

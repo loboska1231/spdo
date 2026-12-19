@@ -2,7 +2,7 @@ package org.spdo.backend.controllers.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.spdo.backend.controllers.MonitoringController;
-import org.spdo.backend.dtos.onResponse.*;
+import org.spdo.backend.dtos.response.*;
 import org.spdo.backend.services.MonitoringService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -15,27 +15,27 @@ public class MonitoringControllerImpl implements MonitoringController {
     private final MonitoringService monitoringService;
 
     @Override
-    public ResponseEntity<DashboardResponseDto> getDashboard() {
+    public ResponseEntity<DashboardResponse> getDashboard() {
         return null;
     }
 
     @Override
-    public ResponseEntity<List<MachineStatusResponseDto>> getMachineStatuses() {
+    public ResponseEntity<List<MachineStatusResponse>> getMachineStatuses() {
         return null;
     }
 
     @Override
-    public ResponseEntity<List<TransitionResponseDto>> getUpcomingTransitions() {
+    public ResponseEntity<List<TransitionResponse>> getUpcomingTransitions() {
         return null;
     }
 
     @Override
-    public ResponseEntity<List<QueueResponseDto>> getQueue() {
+    public ResponseEntity<List<QueueResponse>> getQueue() {
         return null;
     }
 
     @Override
-    public ResponseEntity<ResourceResponseDto> getResourceStatus() {
+    public ResponseEntity<ResourceResponse> getResourceStatus() {
         return null;
     }
 }

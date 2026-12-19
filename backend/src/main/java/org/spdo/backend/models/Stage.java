@@ -10,21 +10,34 @@ import org.spdo.backend.models.enums.StageType;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="stages")
+@Table(name="stages", uniqueConstraints = {
+        @UniqueConstraint(
+            name = "uk_stage_lifecycle_order",
+            columnNames = {"lifecycle_id", "order_number"})
+    }
+)
 public class Stage {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
-    private String name;
-    @Enumerated(EnumType.STRING)
-    private StageType type;
-    @Column(name = "duration_hours")
-    private Integer durationHours;
-    @Column(name="order_number")
-    private Integer orderNumber;
-    @Column(name = "required_employees")
-    private Integer requiredEmployees;
 
-    @ManyToOne
+    @Column(nullable = false)
+    private String name;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private StageType type;
+
+    @Column(name = "duration_hours", nullable = false)
+    private Integer durationHours;
+
+    @Column(name = "order_number", nullable = false)
+    private Integer orderNumber;
+
+    @Column(name = "required_employees", nullable = false)
+    private Integer requiredEmployees = 0;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "lifecycle_id", nullable = false)
     private Lifecycle lifecycle;
 }

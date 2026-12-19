@@ -17,16 +17,20 @@ public class Machine {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+    @Column(unique = true)
     private String name;
+
     @Enumerated(EnumType.STRING)
     private MachineStatus status;
 
     @ManyToOne
     @JoinColumn(name = "current_stage_id")
     private Stage currentStage;
+
     @Column(name="stage_started_at")
     private Instant stageStartedAt;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "lifecycle_id")
     private Lifecycle lifecycle;
 }

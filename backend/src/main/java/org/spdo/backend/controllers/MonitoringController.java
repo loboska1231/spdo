@@ -1,6 +1,6 @@
 package org.spdo.backend.controllers;
 
-import org.spdo.backend.dtos.onResponse.*;
+import org.spdo.backend.dtos.response.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,17 +11,17 @@ import java.util.List;
 public interface MonitoringController {
 
     @GetMapping("/dashboard")
-    ResponseEntity<DashboardResponseDto> getDashboard();
+    ResponseEntity<DashboardResponse> getDashboard();
 
     @GetMapping("/machines")
-    ResponseEntity<List<MachineStatusResponseDto>> getMachineStatuses();
+    ResponseEntity<List<MachineStatusResponse>> getMachineStatuses();
 
     @GetMapping("/upcoming-transitions")
-    ResponseEntity<List<TransitionResponseDto>> getUpcomingTransitions();
+    ResponseEntity<List<TransitionResponse>> getUpcomingTransitions();
 
     @GetMapping("/queue")
-    ResponseEntity<List<QueueResponseDto>> getQueue();
+    ResponseEntity<List<QueueResponse>> getQueue();
 
     @GetMapping("/resources")
-    ResponseEntity<ResourceResponseDto> getResourceStatus();
+    ResponseEntity<ResourceResponse> getResourceStatus();
 }

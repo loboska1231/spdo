@@ -1,9 +1,9 @@
 package org.spdo.backend.controllers;
 
 import jakarta.validation.Valid;
-import org.spdo.backend.dtos.onRequest.MachineRequestDto;
-import org.spdo.backend.dtos.onResponse.MachineResponseDto;
-import org.spdo.backend.dtos.onResponse.StageHistoryResponseDto;
+import org.spdo.backend.dtos.request.MachineRequest;
+import org.spdo.backend.dtos.response.MachineResponse;
+import org.spdo.backend.dtos.response.StageHistoryResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,22 +14,22 @@ import java.util.Optional;
 public interface MachineController {
 
     @PostMapping
-    ResponseEntity<MachineResponseDto> create(
-            @Valid @RequestBody MachineRequestDto request
+    ResponseEntity<MachineResponse> create(
+            @Valid @RequestBody MachineRequest request
     );
 
     @GetMapping
-    ResponseEntity<List<MachineResponseDto>> getAll();
+    ResponseEntity<List<MachineResponse>> getAll();
 
     @GetMapping("/{id}")
-    ResponseEntity<Optional<MachineResponseDto>> getById(
+    ResponseEntity<Optional<MachineResponse>> getById(
             @PathVariable Integer id
     );
 
     @PutMapping("/{id}")
-    ResponseEntity<Optional<MachineResponseDto>> update(
+    ResponseEntity<Optional<MachineResponse>> update(
             @PathVariable Integer id,
-            @Valid @RequestBody MachineRequestDto request
+            @Valid @RequestBody MachineRequest request
     );
 
     @DeleteMapping("/{id}")
@@ -38,17 +38,17 @@ public interface MachineController {
     );
 
     @PatchMapping("/{id}/deactivate")
-    ResponseEntity<Optional<MachineResponseDto>> deactivate(
+    ResponseEntity<Optional<MachineResponse>> deactivate(
             @PathVariable Integer id
     );
 
     @PatchMapping("/{id}/activate")
-    ResponseEntity<Optional<MachineResponseDto>> activate(
+    ResponseEntity<Optional<MachineResponse>> activate(
             @PathVariable Integer id
     );
 
     @GetMapping("/{id}/history")
-    ResponseEntity<Optional<List<StageHistoryResponseDto>>> getHistory(
+    ResponseEntity<Optional<List<StageHistoryResponse>>> getHistory(
             @PathVariable Integer id
     );
 }

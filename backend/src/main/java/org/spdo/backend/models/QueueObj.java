@@ -12,14 +12,19 @@ import java.time.Instant;
 @NoArgsConstructor
 @Entity
 @Table(name="queues")
-public class Queue {
+public class QueueObj {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "machine_id", unique = true)
     private Machine machine;
     private Integer position;
     @Column(name="createdAt")
     private Instant createdAt;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "lifecycle_id", nullable = false)
+    private Lifecycle lifecycle;
 }

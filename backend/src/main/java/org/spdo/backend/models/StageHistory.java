@@ -13,22 +13,36 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="stage_histories")
+@Table(name = "stage_history", indexes = {
+        @Index(name = "idx_history_machine_started", columnList = "machine_id, started_at")
+})
 public class StageHistory {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "machine_id", nullable = false)
     private Machine machine;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "stage_id", nullable = false)
     private Stage stage;
 
-    @Column(name="started_at")
+    @Column(name = "started_at", nullable = false)
     private Instant startedAt;
 
-    @Column(name="finished_at")
+    @Column(name = "finished_at")
     private Instant finishedAt;
-    
+
+    // Snapshot: edits to Stage.durationHours do not change a stage already in progress.
+    @Column(name = "duration_hours_snapshot", nullable = false)
+    private Integer durationHoursSnapshot;
+
+    @Column(name = "required_employees_snapshot", nullable = false)
+    private Integer requiredEmployeesSnapshot;
+
+    @Column(name = "stage_name_snapshot", nullable = false)
+    private String stageNameSnapshot;
 }
+

@@ -1,11 +1,11 @@
-package org.spdo.backend.dtos.onResponse;
+package org.spdo.backend.dtos.response;
 
 import java.time.Instant;
 
-public record QueueResponseDto(
+public record QueueResponse(
         Integer machineId,
         String machineName,
+        Integer lifecycleId,
         Integer position,
         Instant createdAt
-) {
-}
+) {}

@@ -2,10 +2,10 @@ package org.spdo.backend.controllers.impl;
 
 import lombok.RequiredArgsConstructor;
 import org.spdo.backend.controllers.PlanningController;
-import org.spdo.backend.dtos.onRequest.PlanningRequestDto;
-import org.spdo.backend.dtos.onResponse.PlanningCalculationResponseDto;
-import org.spdo.backend.dtos.onResponse.PlanningResponseDto;
-import org.spdo.backend.dtos.onResponse.QueueResponseDto;
+import org.spdo.backend.dtos.request.PlanningRequest;
+import org.spdo.backend.dtos.response.PlanningCalculationResponse;
+import org.spdo.backend.dtos.response.PlanningResponse;
+import org.spdo.backend.dtos.response.QueueResponse;
 import org.spdo.backend.services.PlanningService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,27 +19,27 @@ public class PlanningControllerImpl implements PlanningController {
     private final PlanningService planningService;
 
     @Override
-    public ResponseEntity<PlanningCalculationResponseDto> calculate(PlanningRequestDto request) {
+    public ResponseEntity<PlanningCalculationResponse> calculate(PlanningRequest request) {
         return null;
     }
 
     @Override
-    public ResponseEntity<PlanningResponseDto> generate(Integer lifecycleId) {
+    public ResponseEntity<PlanningResponse> generate(Integer lifecycleId) {
         return null;
     }
 
     @Override
-    public ResponseEntity<Optional<PlanningResponseDto>> getPlan(Integer lifecycleId) {
+    public ResponseEntity<Optional<PlanningResponse>> getPlan(Integer lifecycleId) {
         return null;
     }
 
     @Override
-    public ResponseEntity<PlanningResponseDto> rebuild(Integer lifecycleId) {
+    public ResponseEntity<PlanningResponse> rebuild(Integer lifecycleId) {
         return null;
     }
 
     @Override
-    public ResponseEntity<Optional<List<QueueResponseDto>>> getQueue(Integer lifecycleId) {
+    public ResponseEntity<Optional<List<QueueResponse>>> getQueue(Integer lifecycleId) {
         return null;
     }
 }

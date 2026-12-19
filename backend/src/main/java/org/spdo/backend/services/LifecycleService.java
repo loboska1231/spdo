@@ -1,40 +1,21 @@
 package org.spdo.backend.services;
 
-import org.spdo.backend.dtos.onRequest.LifecycleRequestDto;
-import org.spdo.backend.dtos.onRequest.StageRequestDto;
-import org.spdo.backend.dtos.onResponse.LifecycleResponseDto;
-import org.spdo.backend.dtos.onResponse.StageResponseDto;
+
+
+import org.spdo.backend.dtos.request.LifecycleRequest;
+import org.spdo.backend.dtos.request.StageRequest;
+import org.spdo.backend.dtos.response.LifecycleResponse;
+import org.spdo.backend.dtos.response.StageResponse;
 
 import java.util.List;
 
 public interface LifecycleService {
-
-    LifecycleResponseDto create(LifecycleRequestDto request);
-
-    List<LifecycleResponseDto> getAll();
-
-    LifecycleResponseDto getById(Integer id);
-
-    LifecycleResponseDto update(
-            Integer id,
-            LifecycleRequestDto request
-    );
-
+    LifecycleResponse create(LifecycleRequest request);
+    List<LifecycleResponse> getAll();
+    LifecycleResponse getById(Integer id);
+    LifecycleResponse update(Integer id, LifecycleRequest request);
     void delete(Integer id);
-
-    StageResponseDto addStage(
-            Integer lifecycleId,
-            StageRequestDto request
-    );
-
-    StageResponseDto updateStage(
-            Integer lifecycleId,
-            Integer stageId,
-            StageRequestDto request
-    );
-
-    void deleteStage(
-            Integer lifecycleId,
-            Integer stageId
-    );
+    StageResponse addStage(Integer lifecycleId, StageRequest request);
+    StageResponse updateStage(Integer lifecycleId, Integer stageId, StageRequest request);
+    void deleteStage(Integer lifecycleId, Integer stageId);
 }

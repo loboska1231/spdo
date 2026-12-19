@@ -1,10 +1,10 @@
 package org.spdo.backend.controllers;
 
 import jakarta.validation.Valid;
-import org.spdo.backend.dtos.onRequest.PlanningRequestDto;
-import org.spdo.backend.dtos.onResponse.PlanningCalculationResponseDto;
-import org.spdo.backend.dtos.onResponse.PlanningResponseDto;
-import org.spdo.backend.dtos.onResponse.QueueResponseDto;
+import org.spdo.backend.dtos.request.PlanningRequest;
+import org.spdo.backend.dtos.response.PlanningCalculationResponse;
+import org.spdo.backend.dtos.response.PlanningResponse;
+import org.spdo.backend.dtos.response.QueueResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,27 +15,27 @@ import java.util.Optional;
 public interface PlanningController {
 
     @PostMapping("/calculate")
-    ResponseEntity<PlanningCalculationResponseDto> calculate(
-            @Valid @RequestBody PlanningRequestDto request
+    ResponseEntity<PlanningCalculationResponse> calculate(
+            @Valid @RequestBody PlanningRequest request
     );
 
     @PostMapping("/{lifecycleId}/generate")
-    ResponseEntity<PlanningResponseDto> generate(
+    ResponseEntity<PlanningResponse> generate(
             @PathVariable Integer lifecycleId
     );
 
     @GetMapping("/{lifecycleId}")
-    ResponseEntity<Optional<PlanningResponseDto>> getPlan(
+    ResponseEntity<Optional<PlanningResponse>> getPlan(
             @PathVariable Integer lifecycleId
     );
 
     @PostMapping("/{lifecycleId}/rebuild")
-    ResponseEntity<PlanningResponseDto> rebuild(
+    ResponseEntity<PlanningResponse> rebuild(
             @PathVariable Integer lifecycleId
     );
 
     @GetMapping("/{lifecycleId}/queue")
-    ResponseEntity<Optional<List<QueueResponseDto>>> getQueue(
+    ResponseEntity<Optional<List<QueueResponse>>> getQueue(
             @PathVariable Integer lifecycleId
     );
 }

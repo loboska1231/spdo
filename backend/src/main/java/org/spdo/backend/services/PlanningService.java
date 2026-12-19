@@ -1,23 +1,21 @@
 package org.spdo.backend.services;
 
-import org.spdo.backend.dtos.onRequest.PlanningRequestDto;
-import org.spdo.backend.dtos.onResponse.PlanningCalculationResponseDto;
-import org.spdo.backend.dtos.onResponse.PlanningResponseDto;
-import org.spdo.backend.dtos.onResponse.QueueResponseDto;
+
+import org.spdo.backend.dtos.request.PlanningRequest;
+import org.spdo.backend.dtos.response.PlanningCalculationResponse;
+import org.spdo.backend.dtos.response.PlanningResponse;
+import org.spdo.backend.dtos.response.QueueResponse;
 
 import java.util.List;
 
 public interface PlanningService {
+    PlanningCalculationResponse calculate(PlanningRequest request);
+    PlanningResponse generate(Integer lifecycleId);
+    PlanningResponse getPlan(Integer lifecycleId);
+    PlanningResponse rebuild(Integer lifecycleId);
+    List<QueueResponse> getQueue(Integer lifecycleId);
 
-    PlanningCalculationResponseDto calculate(
-            PlanningRequestDto request
-    );
-
-    PlanningResponseDto generate(Integer lifecycleId);
-
-    PlanningResponseDto getPlan(Integer lifecycleId);
-
-    PlanningResponseDto rebuild(Integer lifecycleId);
-
-    List<QueueResponseDto> getQueue(Integer lifecycleId);
+    // Called after deactivation/reactivation and by the scheduled transition worker.
+    void rebalance(Integer lifecycleId);
+    void advanceDueStages();
 }
