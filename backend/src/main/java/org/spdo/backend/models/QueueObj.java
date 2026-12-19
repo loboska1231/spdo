@@ -11,7 +11,7 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="queues")
+@Table(name="machine_queue")
 public class QueueObj {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,8 +20,9 @@ public class QueueObj {
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "machine_id", unique = true)
     private Machine machine;
+    @Column(name="queue_position")
     private Integer position;
-    @Column(name="createdAt")
+    @Column(name="created_at")
     private Instant createdAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

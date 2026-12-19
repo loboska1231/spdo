@@ -1,11 +1,22 @@
 spring:
    application:
       name: backend
+
    datasource:
       url: jdbc:postgresql://localhost:5432/db
       username: sql
       password: sql
+      driver-class-name: org.postgresql.Driver
+
    jpa:
       hibernate:
          ddl-auto: validate
       show-sql: false
+#      properties:
+#         hibernate:
+#            format_sql: true
+
+#logging:
+#   level:
+#      com.zaxxer.hikari: DEBUG
+#      org.hibernate.engine.jdbc.env.internal: DEBUG

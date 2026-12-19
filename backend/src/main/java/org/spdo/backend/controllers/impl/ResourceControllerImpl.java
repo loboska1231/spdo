@@ -15,13 +15,13 @@ public class ResourceControllerImpl implements ResourceController {
     private final ResourceService resourceService;
 
     @Override
-    public ResponseEntity<ResourceResponse> updateAvailableEmployees(Integer id, ResourceRequest request) {
-        return ResponseEntity.ok(resourceService.updateAvailableEmployees(id, request));
+    public ResponseEntity<ResourceResponse> updateAvailableEmployees(Integer lifecycleId, ResourceRequest request) {
+        return ResponseEntity.ok(resourceService.updateAvailableEmployees(lifecycleId, request));
     }
 
     @Override
-    public ResponseEntity<ResourceResponse> getResources(Integer id) {
-        return ResponseEntity.ok(resourceService.getResources(id));
+    public ResponseEntity<ResourceResponse> getResources(Integer lifecycleId) {
+        return ResponseEntity.ok(resourceService.getResources(lifecycleId));
     }
 
     @Override
