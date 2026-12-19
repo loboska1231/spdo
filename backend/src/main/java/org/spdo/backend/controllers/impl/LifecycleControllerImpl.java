@@ -19,41 +19,43 @@ public class LifecycleControllerImpl implements LifecycleController {
     private final LifecycleService lifecycleService;
     @Override
     public ResponseEntity<LifecycleResponse> create(LifecycleRequest request) {
-        return null;
+        return ResponseEntity.ok(lifecycleService.create(request));
     }
 
     @Override
     public ResponseEntity<List<LifecycleResponse>> findAll() {
-        return null;
+        return ResponseEntity.ok(lifecycleService.getAll());
     }
 
     @Override
     public ResponseEntity<Optional<LifecycleResponse>> findById(Integer id) {
-        return null;
+        return ResponseEntity.ok(Optional.of(lifecycleService.getById(id)));
     }
 
     @Override
     public ResponseEntity<Optional<LifecycleResponse>> update(Integer id, LifecycleRequest request) {
-        return null;
+        return ResponseEntity.ok(Optional.of(lifecycleService.update(id,request)));
     }
 
     @Override
     public ResponseEntity<Void> delete(Integer id) {
-        return null;
+        lifecycleService.delete(id);
+        return ResponseEntity.accepted().build();
     }
 
     @Override
     public ResponseEntity<StageResponse> addStage(Integer id, StageRequest request) {
-        return null;
+        return ResponseEntity.ok(lifecycleService.addStage(id,request));
     }
 
     @Override
     public ResponseEntity<StageResponse> updateStage(Integer lifecycleId, Integer stageId, StageRequest request) {
-        return null;
+        return ResponseEntity.ok(lifecycleService.updateStage(lifecycleId,stageId,request));
     }
 
     @Override
     public ResponseEntity<Void> deleteStage(Integer lifecycleId, Integer stageId) {
-        return null;
+        lifecycleService.deleteStage(lifecycleId,stageId);
+        return ResponseEntity.accepted().build();
     }
 }

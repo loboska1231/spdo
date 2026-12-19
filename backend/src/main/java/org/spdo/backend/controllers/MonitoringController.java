@@ -3,6 +3,7 @@ package org.spdo.backend.controllers;
 import org.spdo.backend.dtos.response.*;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
@@ -22,6 +23,9 @@ public interface MonitoringController {
     @GetMapping("/queue")
     ResponseEntity<List<QueueResponse>> getQueue();
 
-    @GetMapping("/resources")
-    ResponseEntity<ResourceResponse> getResourceStatus();
+    @GetMapping("/resources/{id}")
+    ResponseEntity<ResourceResponse> getResourceStatus(
+            @PathVariable
+            Integer id
+    );
 }

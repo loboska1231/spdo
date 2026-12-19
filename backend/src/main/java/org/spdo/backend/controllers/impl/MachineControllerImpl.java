@@ -18,41 +18,42 @@ public class MachineControllerImpl implements MachineController {
     private final MachineService machineService;
     @Override
     public ResponseEntity<MachineResponse> create(MachineRequest request) {
-        return null;
+        return ResponseEntity.ok(machineService.create(request));
     }
 
     @Override
     public ResponseEntity<List<MachineResponse>> getAll() {
-        return null;
+        return ResponseEntity.ok(machineService.getAll());
     }
 
     @Override
     public ResponseEntity<Optional<MachineResponse>> getById(Integer id) {
-        return null;
+        return ResponseEntity.ok(Optional.of(machineService.getById(id)));
     }
 
     @Override
     public ResponseEntity<Optional<MachineResponse>> update(Integer id, MachineRequest request) {
-        return null;
+        return ResponseEntity.ok(Optional.of(machineService.update(id, request)));
     }
 
     @Override
     public ResponseEntity<Void> delete(Integer id) {
-        return null;
+        machineService.delete(id);
+        return ResponseEntity.accepted().build();
     }
 
     @Override
     public ResponseEntity<Optional<MachineResponse>> deactivate(Integer id) {
-        return null;
+        return ResponseEntity.ok(Optional.of(machineService.activate(id)));
     }
 
     @Override
     public ResponseEntity<Optional<MachineResponse>> activate(Integer id) {
-        return null;
+        return ResponseEntity.ok(Optional.of(machineService.deactivate(id)));
     }
 
     @Override
     public ResponseEntity<Optional<List<StageHistoryResponse>>> getHistory(Integer id) {
-        return null;
+        return ResponseEntity.ok(Optional.of(machineService.getHistory(id)));
     }
 }

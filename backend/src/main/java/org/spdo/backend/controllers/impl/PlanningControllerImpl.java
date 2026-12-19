@@ -20,26 +20,26 @@ public class PlanningControllerImpl implements PlanningController {
 
     @Override
     public ResponseEntity<PlanningCalculationResponse> calculate(PlanningRequest request) {
-        return null;
+        return ResponseEntity.ok(planningService.calculate(request));
     }
 
     @Override
     public ResponseEntity<PlanningResponse> generate(Integer lifecycleId) {
-        return null;
+        return ResponseEntity.ok(planningService.generate(lifecycleId));
     }
 
     @Override
     public ResponseEntity<Optional<PlanningResponse>> getPlan(Integer lifecycleId) {
-        return null;
+        return ResponseEntity.ok(Optional.of(planningService.getPlan(lifecycleId)));
     }
 
     @Override
     public ResponseEntity<PlanningResponse> rebuild(Integer lifecycleId) {
-        return null;
+        return ResponseEntity.ok(planningService.rebuild(lifecycleId));
     }
 
     @Override
     public ResponseEntity<Optional<List<QueueResponse>>> getQueue(Integer lifecycleId) {
-        return null;
+        return ResponseEntity.ok(Optional.of(planningService.getQueue(lifecycleId)));
     }
 }

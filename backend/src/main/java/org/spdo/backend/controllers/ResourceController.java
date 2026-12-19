@@ -10,13 +10,16 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/resources")
 public interface ResourceController {
 
-    @PutMapping("/employees")
+    @PutMapping("/{lifecycleId}/employees")
     ResponseEntity<ResourceResponse> updateAvailableEmployees(
+            @PathVariable Integer lifecycleId,
             @Valid @RequestBody ResourceRequest request
     );
 
-    @GetMapping
-    ResponseEntity<ResourceResponse> getResources();
+    @GetMapping("/{lifecycleId}")
+    ResponseEntity<ResourceResponse> getResources(
+            @PathVariable Integer lifecycleId
+    );
 
     @PostMapping("/validate/{lifecycleId}")
     ResponseEntity<ResourceValidationResponse> validate(

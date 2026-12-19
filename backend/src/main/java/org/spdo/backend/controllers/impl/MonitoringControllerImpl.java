@@ -16,26 +16,26 @@ public class MonitoringControllerImpl implements MonitoringController {
 
     @Override
     public ResponseEntity<DashboardResponse> getDashboard() {
-        return null;
+        return ResponseEntity.ok(monitoringService.getDashboard());
     }
 
     @Override
     public ResponseEntity<List<MachineStatusResponse>> getMachineStatuses() {
-        return null;
+        return ResponseEntity.ok(monitoringService.getMachineStatuses());
     }
 
     @Override
     public ResponseEntity<List<TransitionResponse>> getUpcomingTransitions() {
-        return null;
+        return ResponseEntity.ok(monitoringService.getUpcomingTransitions());
     }
 
     @Override
     public ResponseEntity<List<QueueResponse>> getQueue() {
-        return null;
+        return ResponseEntity.ok(monitoringService.getQueue());
     }
 
     @Override
-    public ResponseEntity<ResourceResponse> getResourceStatus() {
-        return null;
+    public ResponseEntity<ResourceResponse> getResourceStatus(Integer id) {
+        return ResponseEntity.ok(monitoringService.getResourceStatus(id));
     }
 }

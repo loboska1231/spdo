@@ -17,6 +17,7 @@ public interface MachineMapper {
     @Mapping(target = "currentStage", source = "machine.currentStage.name")
     @Mapping(target = "lifecycleId", source = "machine.lifecycle.id")
     @Mapping(target = "expectedFinishAt", expression = "java(expectedFinishAt(activeHistory))")
+    @Mapping(target = "id",source = "machine.id")
     MachineResponse toResponse(Machine machine, StageHistory activeHistory);
 
     @Mapping(target = "machineId", source = "machine.id")
