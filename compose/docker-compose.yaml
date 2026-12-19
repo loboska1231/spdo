@@ -1,0 +1,11 @@
+services:
+  database:
+    container_name: database
+    image: postgres:latest
+    restart: on-failure
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: db
+      POSTGRES_USER: sql
+      POSTGRES_PASSWORD: sql
