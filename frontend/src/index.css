@@ -1,0 +1,320 @@
+:root {
+  font:
+    15px/1.5 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: #1c3041;
+  background: #f3f6f8;
+  --line: #dde5eb;
+  --green: #096654;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+fieldset,
+h1,
+h2 {
+  margin: 0;
+}
+main {
+  max-width: 1380px;
+  padding: 0 4vw 40px;
+  margin: auto;
+}
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+header,
+nav,
+.row,
+.item,
+form,
+footer,
+.stats,
+aside,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+header {
+  padding: 23px 0;
+}
+strong {
+  font-size: 22px;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+}
+strong i {
+  background: linear-gradient(
+    90deg,
+    #0d725e 28%,
+    transparent 28% 36%,
+    #209a7c 36% 64%,
+    transparent 64% 72%,
+    #6ecbb1 72%
+  );
+  width: 30px;
+  height: 26px;
+  transform: skew(-13deg);
+  border-radius: 4px;
+}
+input,
+button,
+select {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #cbd6df;
+  padding: 8px 13px;
+  border-radius: 8px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+  font-weight: 500;
+}
+button:hover {
+  background: #edf6f4;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.primary,
+.primary:hover {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+nav {
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+}
+nav button {
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  padding: 12px;
+}
+nav button:last-child,
+.controls select,
+.item b,
+aside button {
+  margin-left: auto;
+}
+.item b {
+  margin-left: 0;
+  margin-right: auto;
+}
+nav [aria-pressed='true'] {
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: 650;
+}
+section,
+aside {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 14px;
+  margin-top: 20px;
+}
+aside {
+  position: sticky;
+  top: 4px;
+  z-index: 4;
+  background: #e0f3ec;
+  padding: 10px 18px;
+}
+.danger,
+[role='alert'] {
+  color: #ac3324;
+}
+h1 {
+  font-size: 24px;
+  margin-right: auto;
+}
+h2 {
+  font-size: 19px;
+}
+p,
+.row span,
+.item span,
+footer,
+.stats {
+  color: #516676;
+}
+.stats {
+  gap: 24px;
+  margin: 8px 0 24px;
+}
+.controls {
+  margin-bottom: 15px;
+}
+.controls button[aria-label] {
+  font-size: 23px;
+  line-height: 22px;
+}
+form {
+  align-items: end;
+  margin-top: 16px;
+}
+label {
+  display: grid;
+  gap: 5px;
+  font-weight: 500;
+  max-width: 100%;
+}
+input[type='number'] {
+  width: 140px;
+}
+.item {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.scroll {
+  overflow: auto;
+  margin-top: 14px;
+}
+table {
+  width: 100%;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 14px;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--line);
+}
+thead th {
+  background: #f4f7fa;
+  font-weight: 550;
+  color: #52677c;
+}
+tbody th {
+  background: white;
+  font-weight: 600;
+}
+tr th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  max-width: 180px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.timeline {
+  min-width: 1000px;
+  table-layout: fixed;
+  text-align: center;
+  border-spacing: 3px;
+}
+.timeline th,
+.timeline td {
+  border: 0;
+  border-radius: 5px;
+  padding: 10px 6px;
+  font-size: 13px;
+}
+.timeline th:first-child {
+  text-align: left;
+  width: 13%;
+}
+.timeline td {
+  position: relative;
+  overflow: hidden;
+  background: #f2f5f8;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.timeline td i {
+  position: absolute;
+  inset: 0;
+}
+.timeline td span {
+  position: relative;
+  font-weight: 550;
+}
+.now {
+  box-shadow: inset 0 -3px var(--green);
+  color: var(--green);
+}
+.WORKING {
+  background-color: #bcebd6;
+}
+.MAINTENANCE {
+  background-color: #ffe3a4;
+}
+.RESERVE {
+  background-color: #cfe4ff;
+}
+.WAITING_RESOURCE {
+  background-color: #ffcfc7;
+}
+.INACTIVE,
+.UNKNOWN {
+  background-color: #e4e9ec;
+}
+footer {
+  margin-top: 16px;
+  font-size: 13px;
+  gap: 8px;
+}
+footer span,
+.badge {
+  border-radius: 5px;
+  padding: 4px 9px;
+  color: #193040;
+}
+footer .forecast {
+  background-color: #dce2e9;
+}
+.actions {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.actions button {
+  padding: 5px 7px;
+  font-size: 13px;
+}
+@media (max-width: 700px) {
+  main {
+    padding: 0 10px 20px;
+  }
+  section {
+    padding: 14px;
+  }
+  nav button,
+  button,
+  select {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .stats,
+  .row,
+  header {
+    gap: 8px;
+  }
+  header select {
+    max-width: 43%;
+  }
+  .controls select {
+    margin-left: 0;
+  }
+  .row span {
+    font-size: 13px;
+  }
+}
