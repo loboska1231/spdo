@@ -7,7 +7,11 @@ interface Props extends EditorProps {
 }
 export function AddMachines({ data, save, recommended }: Props) {
   const [count, setCount] = useState('1')
-  const shortage = Math.max(0, (recommended ?? 0) - data.machines.length)
+  const shortage = Math.max(
+    0,
+    (recommended ?? 0) -
+      data.machines.filter((m) => !m.archived && m.status !== 'INACTIVE').length,
+  )
   function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const prefix = String(new FormData(event.currentTarget).get('name')).trim()

@@ -31,6 +31,22 @@ public class LifecycleServiceImpl implements LifecycleService {
     private final LifecycleMapper lifecycleMapper;
     private final StageMapper stageMapper;
 
+    // durationHours and requiredEmployees in responses are effective values.
+    private void configureTeam(Stage stage, StageRequest input) {
+        int base = input.baseHours() == null ? input.durationHours() : input.baseHours();
+        int extra = input.extraEmployees() == null ? 0 : input.extraEmployees();
+        if (base < 4 || base % 4 != 0 || input.durationHours() % 4 != 0
+                || extra < 0 || extra > base / 2 - 2
+                || (extra > 0 && input.type() != org.spdo.backend.models.enums.StageType.MAINTENANCE)
+                || input.requiredEmployees() > Integer.MAX_VALUE - extra) {
+            throw new ConflictException("Перевірте тривалість і кількість додаткових працівників.");
+        }
+        stage.setBaseHours(base);
+        stage.setExtraEmployees(extra);
+        stage.setRequiredEmployees(input.requiredEmployees() + extra);
+        stage.setDurationHours(base - (extra / 2) * 4);
+    }
+
     @Override
     public LifecycleResponse create(LifecycleRequest request) {
         if (lifecycleRepository.existsByNameIgnoreCase(request.name())) {
@@ -86,6 +102,7 @@ public class LifecycleServiceImpl implements LifecycleService {
             throw new ConflictException("Етап з таким порядковим номером вже існує.");
         }
         Stage stage = stageMapper.toEntity(request);
+        configureTeam(stage, request);
         stage.setLifecycle(lifecycle);
         Stage saved = stageRepository.save(stage);
         validateActivePlanConfiguration(lifecycleId);
@@ -115,6 +132,7 @@ public class LifecycleServiceImpl implements LifecycleService {
         }
 
         stageMapper.updateEntity(request, stage);
+        configureTeam(stage, request);
         stageRepository.saveAndFlush(stage);
         validateActivePlanConfiguration(lifecycleId);
         incrementVersion(lifecycle);

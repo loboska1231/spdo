@@ -15,13 +15,17 @@ export class SnapshotLoader {
     lifecycle.stages = (lifecycle.stages ?? []).sort((a, b) => a.orderNumber - b.orderNumber)
     const machines = all
       .filter((machine) => machine.lifecycleId === id)
-      .sort((a, b) => a.id - b.id)
+      .sort((a, b) => Number(!!a.archived) - Number(!!b.archived) || a.id - b.id)
     queue.sort((a, b) => a.position - b.position)
     const history: Snapshot['history'] = {}
     const historyErrors: number[] = []
     const at = Date.now()
     await Promise.all(
       machines.map(async (machine) => {
+        if (machine.archived) {
+          history[machine.id] = []
+          return
+        }
         try {
           history[machine.id] = await this.loadHistory(machine, signal)
         } catch (error) {

@@ -52,20 +52,7 @@ strong {
   gap: 10px;
   margin-right: auto;
 }
-strong i {
-  background: linear-gradient(
-    90deg,
-    #0d725e 28%,
-    transparent 28% 36%,
-    #209a7c 36% 64%,
-    transparent 64% 72%,
-    #6ecbb1 72%
-  );
-  width: 30px;
-  height: 26px;
-  transform: skew(-13deg);
-  border-radius: 4px;
-}
+
 input,
 button,
 select {
@@ -317,4 +304,13 @@ footer .forecast {
   .row span {
     font-size: 13px;
   }
+}
+.timeline tfoot th { background:#eff3f6; overflow-wrap:anywhere; white-space:normal; }
+.timeline tfoot td {font-weight:700;}
+.timeline td.ok {background:#ceeedd;color:#115e40}
+.timeline td.deficit {background:#ffd7d1;color:#952e21}
+.timeline td i {position:absolute;inset:0}
+table tr.archive > th, table tr.archive > td, footer span.archive, .archive .badge {
+  color: white;
+  background: #424952;
 }

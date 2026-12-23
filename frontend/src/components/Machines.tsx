@@ -32,7 +32,13 @@ export function Machines({ data, save }: EditorProps) {
     )
   }
   function plan(action: 'generate' | 'rebuild') {
-    if (action === 'generate' && !confirm('Запустити план для вибраного циклу?')) return
+    if (
+      action === 'generate' &&
+      !confirm(
+        'Розрахувати план від 00:00 сьогодні за Києвом? Попередні години будуть змодельовані.',
+      )
+    )
+      return
     save(async () => {
       const response = await api.plan(id, action)
       setNotice(

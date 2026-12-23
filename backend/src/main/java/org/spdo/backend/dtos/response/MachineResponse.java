@@ -11,5 +11,5 @@ public record MachineResponse(
         String currentStage,
         Instant stageStartedAt,
         Instant expectedFinishAt,
-        Integer lifecycleId
+        Integer lifecycleId, boolean archived, Instant registeredAt
 ) {}

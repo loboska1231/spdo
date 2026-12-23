@@ -16,10 +16,24 @@ import java.util.stream.Collectors;
 @Component
 @RequiredArgsConstructor
 public class QueueManager {
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
+
+    public void recordReserve(QueueObj entry, Instant end) {
+        if (entry.getCreatedAt().isBefore(end)) {
+            jdbc.update("insert into reserve_history(machine_id,entered_at,left_at) values (?,?,?)",
+                    entry.getMachine().getId(), java.sql.Timestamp.from(entry.getCreatedAt()),
+                    java.sql.Timestamp.from(end));
+        }
+    }
+
     private final QueuesRepository queueRepository;
 
     @Transactional
     public void enqueue(Machine machine) {
+        enqueue(machine, Instant.now());
+    }
+
+    public void enqueue(Machine machine, Instant enteredAt) {
         if (queueRepository.existsByMachine_Id(machine.getId())) return;
 
         int nextPosition = queueRepository
@@ -31,12 +45,13 @@ public class QueueManager {
         entry.setMachine(machine);
         entry.setLifecycle(machine.getLifecycle());
         entry.setPosition(nextPosition);
-        entry.setCreatedAt(Instant.now());
+        entry.setCreatedAt(enteredAt);
         queueRepository.save(entry);
     }
 
     @Transactional
     public void remove(Integer machineId, Integer lifecycleId) {
+        queueRepository.findByMachine_Id(machineId).ifPresent(entry -> recordReserve(entry, Instant.now()));
         queueRepository.deleteByMachine_Id(machineId);
         queueRepository.flush();
         normalize(lifecycleId);

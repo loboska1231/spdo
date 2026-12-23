@@ -8,5 +8,5 @@ public record StageHistoryResponse(
         Instant startedAt,
         Instant finishedAt,
         Integer durationHoursSnapshot,
-        Integer requiredEmployeesSnapshot
+        Integer requiredEmployeesSnapshot, boolean reserve, Integer stageId
 ) {}

@@ -9,5 +9,7 @@ public record StageResponse(
         StageType type,
         Integer durationHours,
         Integer orderNumber,
-        Integer requiredEmployees
+        Integer requiredEmployees,
+        Integer baseHours,
+        Integer extraEmployees
 ) {}

@@ -98,9 +98,19 @@ public class PlanningServiceImpl implements PlanningService {
         Stage firstWorkStage = stages.stream()
                 .filter(stage -> stage.getType() == StageType.WORK)
                 .findFirst().orElseThrow();
-        queueRepository.deleteAllByLifecycle_Id(lifecycleId);
 
-        Instant now = Instant.now();
+
+        queueRepository.flush();
+        var zone = java.time.ZoneId.of("Europe/Kyiv");
+        Instant now = java.time.LocalDate.now(zone).atStartOfDay(zone).toInstant();
+        if (historyRepository.existsByMachine_Lifecycle_Id(lifecycleId)) {
+            throw new ConflictException("План має історію. Використайте перебудову.");
+        }
+        for (QueueObj entry : queueManager.getEntries(lifecycleId)) {
+            queueManager.recordReserve(entry, now);
+        }
+        queueRepository.deleteAllByLifecycle_Id(lifecycleId);
+        queueRepository.flush();
         for (int i = 0; i < candidates.size(); i++) {
             Machine machine = candidates.get(i);
             if (i < requiredWorking) {
@@ -110,9 +120,11 @@ public class PlanningServiceImpl implements PlanningService {
                 machine.setCurrentStage(null);
                 machine.setStageStartedAt(null);
                 machineRepository.save(machine);
-                queueManager.enqueue(machine);
+                queueManager.enqueue(machine, now);
             }
         }
+        machineRepository.flush();
+        advanceDueStagesFor(lifecycle, Instant.now());
         return buildPlan(lifecycle, machineRepository.findAllByLifecycle_IdOrderByIdAsc(lifecycleId));
     }
 
@@ -131,10 +143,6 @@ public class PlanningServiceImpl implements PlanningService {
         validateSingleStageResourceNeeds(lifecycle, stages);
 
         List<Machine> machines = machineRepository.findAllForUpdateByLifecycleId(lifecycleId);
-        long fleetSize = machines.stream().filter(machine -> machine.getStatus() != MachineStatus.INACTIVE).count();
-        if (fleetSize < lifecycle.getMinWorkingCount()) {
-            throw new ConflictException("Доступного парку машин менше за мінімальну кількість K.");
-        }
         Map<Integer, Stage> validStages = stages.stream()
                 .collect(Collectors.toMap(Stage::getId, Function.identity()));
 
@@ -180,8 +188,13 @@ public class PlanningServiceImpl implements PlanningService {
     public void advanceDueStages() {
         Instant now = Instant.now();
         for (Lifecycle lifecycle : lifecycleRepository.findAll()) {
+            advanceDueStagesFor(lifecycle, now);
+        }
+    }
+
+    private void advanceDueStagesFor(Lifecycle lifecycle, Instant now) {
             List<Stage> stages = stagesFor(lifecycle.getId());
-            if (stages.isEmpty()) continue;
+            if (stages.isEmpty()) return;
 
             List<Machine> machines = machineRepository.findAllForUpdateByLifecycleId(lifecycle.getId());
             boolean planStarted = machines.stream().anyMatch(machine ->
@@ -189,7 +202,7 @@ public class PlanningServiceImpl implements PlanningService {
                             || machine.getStatus() == MachineStatus.MAINTENANCE
                             || machine.getStatus() == MachineStatus.WAITING_RESOURCE)
                     || historyRepository.existsByMachine_Lifecycle_Id(lifecycle.getId());
-            if (!planStarted) continue;
+            if (!planStarted) return;
 
             LifecycleRules.validateCycle(stages);
             Map<Integer, Integer> stageIndex = new HashMap<>();
@@ -213,7 +226,6 @@ public class PlanningServiceImpl implements PlanningService {
             startWaitingMaintenance(lifecycle, machines, now);
             rebalanceInternal(lifecycle, stages, machines);
             queueManager.rebuild(lifecycle.getId(), machines);
-        }
     }
 
     private void processDueStages(Machine machine, Lifecycle lifecycle, List<Stage> stages,
@@ -269,7 +281,7 @@ public class PlanningServiceImpl implements PlanningService {
                     machine.setCurrentStage(null);
                     machine.setStageStartedAt(null);
                     machineRepository.save(machine);
-                    queueManager.enqueue(machine);
+                    queueManager.enqueue(machine, finishAt);
                     return;
                 }
                 historyManager.start(machine, nextStage, finishAt);
@@ -319,7 +331,9 @@ public class PlanningServiceImpl implements PlanningService {
 
             QueueObj first = queue.getFirst();
             Machine reserve = first.getMachine();
+            queueManager.recordReserve(first, startAt);
             queueRepository.delete(first);
+            queueRepository.flush();
             queueManager.normalize(lifecycle.getId());
 
             if (reserve.getStatus() != MachineStatus.RESERVE) continue;

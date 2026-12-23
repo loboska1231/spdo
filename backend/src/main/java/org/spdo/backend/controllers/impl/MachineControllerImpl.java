@@ -44,12 +44,12 @@ public class MachineControllerImpl implements MachineController {
 
     @Override
     public ResponseEntity<Optional<MachineResponse>> deactivate(Integer id) {
-        return ResponseEntity.ok(Optional.of(machineService.activate(id)));
+        return ResponseEntity.ok(Optional.of(machineService.deactivate(id)));
     }
 
     @Override
     public ResponseEntity<Optional<MachineResponse>> activate(Integer id) {
-        return ResponseEntity.ok(Optional.of(machineService.deactivate(id)));
+        return ResponseEntity.ok(Optional.of(machineService.activate(id)));
     }
 
     @Override

@@ -1,5 +1,6 @@
 export function timeText(ms: number, fast: boolean) {
   return new Intl.DateTimeFormat('uk-UA', {
+    timeZone: 'Europe/Kyiv',
     hour: '2-digit',
     minute: '2-digit',
     ...(fast ? { second: '2-digit' } : {}),
@@ -8,6 +9,7 @@ export function timeText(ms: number, fast: boolean) {
 }
 export function dateText(ms: number) {
   return new Intl.DateTimeFormat('uk-UA', {
+    timeZone: 'Europe/Kyiv',
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
@@ -16,7 +18,11 @@ export function dateText(ms: number) {
 export function dateTime(value: string | null | undefined) {
   const ms = value ? Date.parse(value) : NaN
   return Number.isFinite(ms)
-    ? new Intl.DateTimeFormat('uk-UA', { dateStyle: 'short', timeStyle: 'medium' }).format(ms)
+    ? new Intl.DateTimeFormat('uk-UA', {
+        timeZone: 'Europe/Kyiv',
+        dateStyle: 'short',
+        timeStyle: 'medium',
+      }).format(ms)
     : '—'
 }
 export function windowStart(at: number, scale: number, offset: number) {

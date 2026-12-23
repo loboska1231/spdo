@@ -12,8 +12,11 @@ import java.time.Instant;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@org.hibernate.annotations.SQLRestriction("archived = false")
 @Table(name="machines")
 public class Machine {
+    private boolean archived;
+    private Instant registeredAt = Instant.now();
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

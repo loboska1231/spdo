@@ -9,3 +9,5 @@ services:
       POSTGRES_DB: db
       POSTGRES_USER: sql
       POSTGRES_PASSWORD: sql
+    volumes:
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/init.sql:ro

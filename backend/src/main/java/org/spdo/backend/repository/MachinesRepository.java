@@ -22,6 +22,9 @@ public interface MachinesRepository extends JpaRepository<Machine, Integer> {
     boolean existsByCurrentStage_Id(Integer stageId);
     long countByLifecycle_IdAndStatus(Integer lifecycleId, MachineStatus status);
 
+    @Query(value = "select * from machines order by archived, id", nativeQuery = true)
+    List<Machine> listIncludingArchive();
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select m from Machine m where m.lifecycle.id = :lifecycleId order by m.id")
     List<Machine> findAllForUpdateByLifecycleId(@Param("lifecycleId") Integer lifecycleId);

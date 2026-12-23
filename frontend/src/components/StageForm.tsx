@@ -12,7 +12,13 @@ export function StageForm({ data, save, stage, close }: Props) {
   const [type, setType] = useState<StageType>(
     stage?.type ?? (stages.length ? 'MAINTENANCE' : 'WORK'),
   )
-  const [hours, setHours] = useState(String(stage?.durationHours ?? 4))
+  const [hours, setHours] = useState(String(stage?.baseHours ?? stage?.durationHours ?? 4))
+  const [extra, setExtra] = useState(stage?.extraEmployees ?? 0)
+  const [crew, setCrew] = useState(
+    (stage?.requiredEmployees ?? 0) - (stage?.extraEmployees ?? 0),
+  )
+  const maxExtra = Math.max(0, Number(hours) / 2 - 2)
+  const duration = Number(hours) - Math.floor(extra / 2) * 4
   const [error, setError] = useState('')
   async function submit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -21,6 +27,8 @@ export function StageForm({ data, save, stage, close }: Props) {
       name: String(fields.get('name')).trim(),
       type,
       durationHours: Number(hours),
+      baseHours: Number(hours),
+      extraEmployees: type === 'WORK' ? 0 : extra,
       orderNumber: Number(fields.get('order')),
       requiredEmployees: Number(fields.get('employees')),
     }
@@ -70,15 +78,40 @@ export function StageForm({ data, save, stage, close }: Props) {
         </label>
         {type === 'MAINTENANCE' && (
           <label>
-            Працівники
+            Базова бригада
             <input
               name="employees"
               required
               type="number"
               min="0"
-              defaultValue={stage?.requiredEmployees ?? 0}
+              value={crew}
+              onChange={(e) => setCrew(Number(e.target.value))}
             />
           </label>
+        )}
+        {type === 'MAINTENANCE' && (
+          <>
+            <label>
+              Додатково (+2 = −4 год)
+              <input
+                type="number"
+                min="0"
+                step="2"
+                max={maxExtra}
+                required
+                value={extra}
+                onChange={(e) => setExtra(Number(e.target.value))}
+              />
+            </label>
+            <p>
+              {extra > maxExtra || extra % 2 !== 0
+                ? 'Вкажіть парне число від 0 до ' + maxExtra
+                : 'Наступне ТО — ' + duration + ' год, людей — ' + (crew + extra)}
+              {crew + extra > data.resources.availableEmployees
+                ? ' · Бракує працівників у циклі'
+                : ''}
+            </p>
+          </>
         )}
         <button className="primary" disabled={!validDuration(Number(hours))}>
           Зберегти етап

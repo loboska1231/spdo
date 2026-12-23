@@ -29,6 +29,7 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class MachineServiceImpl implements MachineService {
+    private final org.springframework.jdbc.core.JdbcTemplate jdbc;
     private final MachinesRepository machineRepository;
     private final LifecyclesRepository lifecycleRepository;
     private final StageHistoriesRepository historyRepository;
@@ -61,7 +62,7 @@ public class MachineServiceImpl implements MachineService {
     @Override
     @Transactional(readOnly = true)
     public List<MachineResponse> getAll() {
-        return machineRepository.findAll().stream().map(this::toResponse).toList();
+        return machineRepository.listIncludingArchive().stream().map(this::toResponse).toList();
     }
 
     @Override
@@ -86,42 +87,28 @@ public class MachineServiceImpl implements MachineService {
 
     @Override
     public void delete(Integer id) {
-        Machine machine = findMachine(id);
-        if (historyRepository.existsByMachine_Id(id) || machine.getCurrentStage() != null
-                || machine.getStatus() == MachineStatus.WORKING
-                || machine.getStatus() == MachineStatus.MAINTENANCE
-                || machine.getStatus() == MachineStatus.WAITING_RESOURCE) {
-            throw new ConflictException("Машину з історією або активним процесом не можна фізично видалити. Виведіть її з експлуатації.");
-        }
-        queueManager.remove(id, machine.getLifecycle().getId());
-        machineRepository.delete(machine);
-        planningService.rebalance(machine.getLifecycle().getId());
+        Machine machine = lockMachine(id);
+        deactivateLocked(machine);
+        machine.setArchived(true);
+        machineRepository.save(machine);
+    }
+
+    private Machine lockMachine(Integer id) {
+        Integer cycle = findMachine(id).getLifecycle().getId();
+        return machineRepository.findAllForUpdateByLifecycleId(cycle).stream()
+                .filter(m -> m.getId().equals(id)).findFirst()
+                .orElseThrow(() -> new NotFoundException("Машину не знайдено"));
     }
 
     @Override
     public MachineResponse deactivate(Integer id) {
-        Machine machine = findMachine(id);
+        return deactivateLocked(lockMachine(id));
+    }
+
+    private MachineResponse deactivateLocked(Machine machine) {
         if (machine.getStatus() == MachineStatus.INACTIVE) return toResponse(machine);
-
+        Integer id = machine.getId();
         Integer lifecycleId = machine.getLifecycle().getId();
-        long activeFleetSize = machineRepository.findAllByLifecycle_IdOrderByIdAsc(lifecycleId).stream()
-                .filter(item -> item.getStatus() != MachineStatus.INACTIVE)
-                .count();
-        int minimumWorking = machine.getLifecycle().getMinWorkingCount();
-        if (activeFleetSize <= minimumWorking) {
-            throw new ConflictException("Деактивація порушить мінімальний розмір доступного парку машин (K).");
-        }
-        long workingNow = machineRepository.countByLifecycle_IdAndStatus(lifecycleId, MachineStatus.WORKING);
-        long reserveNow = machineRepository.countByLifecycle_IdAndStatus(lifecycleId, MachineStatus.RESERVE);
-        if (machine.getStatus() == MachineStatus.WORKING
-                && workingNow <= minimumWorking && reserveNow == 0) {
-            throw new ConflictException("Немає резервної машини, яка могла б замінити цю робочу машину.");
-        }
-        if (machine.getStatus() == MachineStatus.RESERVE
-                && workingNow < minimumWorking && reserveNow <= 1) {
-            throw new ConflictException("Ця резервна машина потрібна для відновлення мінімальної кількості WORKING.");
-        }
-
         historyManager.finish(machine, Instant.now());
         queueManager.remove(id, lifecycleId);
         machine.setStatus(MachineStatus.INACTIVE);
@@ -137,10 +124,8 @@ public class MachineServiceImpl implements MachineService {
 
     @Override
     public MachineResponse activate(Integer id) {
-        Machine machine = findMachine(id);
-        if (machine.getStatus() != MachineStatus.INACTIVE) {
-            throw new ConflictException("Активувати можна лише машину зі статусом INACTIVE.");
-        }
+        Machine machine = lockMachine(id);
+        if (machine.getStatus() != MachineStatus.INACTIVE) return toResponse(machine);
         machine.setStatus(MachineStatus.RESERVE);
         machine.setCurrentStage(null);
         machine.setStageStartedAt(null);
@@ -154,9 +139,13 @@ public class MachineServiceImpl implements MachineService {
     @Transactional(readOnly = true)
     public List<StageHistoryResponse> getHistory(Integer id) {
         findMachine(id);
-        return historyRepository.findAllByMachine_IdOrderByStartedAtAsc(id).stream()
-                .map(historyMapper::toResponse)
-                .toList();
+        var rows = new java.util.ArrayList<>(historyRepository.findAllByMachine_IdOrderByStartedAtAsc(id)
+                .stream().map(historyMapper::toResponse).toList());
+        rows.addAll(jdbc.query("select entered_at,left_at from reserve_history where machine_id=?",
+                (rs, index) -> new StageHistoryResponse(-index-1, "Резерв",
+                        rs.getTimestamp(1).toInstant(), rs.getTimestamp(2).toInstant(), 0, 0, true, null), id));
+        rows.sort(java.util.Comparator.comparing(StageHistoryResponse::startedAt));
+        return rows;
     }
 
     private Machine findMachine(Integer id) {

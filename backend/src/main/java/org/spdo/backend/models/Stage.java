@@ -17,6 +17,8 @@ import org.spdo.backend.models.enums.StageType;
     }
 )
 public class Stage {
+    private Integer baseHours;
+    private Integer extraEmployees = 0;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;

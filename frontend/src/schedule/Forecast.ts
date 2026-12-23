@@ -106,13 +106,17 @@ export class Forecast {
     const segments = readHistory(this.data)
     let time = this.data.at
     if (end <= time) return { segments, warning: null }
+    const started =
+      this.states.some((s) => s.status !== 'RESERVE' && s.status !== 'INACTIVE') ||
+      Object.values(this.data.history).some((rows) => rows.some((row) => !row.reserve))
     const problem = cycleError(this.stages)
-    if (problem) return { segments, warning: problem }
-    if (
-      !this.states.some((s) => s.status !== 'RESERVE' && s.status !== 'INACTIVE') &&
-      !Object.values(this.data.history).some((h) => h.length)
-    )
-      return { segments, warning: 'Запустіть план на вкладці «Машини».' }
+    if (!started || problem) {
+      for (const state of this.states) {
+        if (state.status === 'RESERVE' || state.status === 'INACTIVE')
+          this.record(segments.get(state.id)!, state, time, end)
+      }
+      return { segments, warning: problem || 'Запустіть план на вкладці «Машини».' }
+    }
     for (const s of this.states) {
       if (s.status === 'RESERVE' || s.status === 'INACTIVE') continue
       if (!s.stage || Number.isNaN(s.finish))

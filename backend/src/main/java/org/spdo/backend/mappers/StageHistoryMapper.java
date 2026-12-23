@@ -8,5 +8,7 @@ import org.spdo.backend.models.StageHistory;
 @Mapper(componentModel = "spring")
 public interface StageHistoryMapper {
     @Mapping(target = "stageName", source = "stageNameSnapshot")
+    @Mapping(target = "reserve", constant = "false")
+    @Mapping(target = "stageId", source = "stage.id")
     StageHistoryResponse toResponse(StageHistory history);
 }

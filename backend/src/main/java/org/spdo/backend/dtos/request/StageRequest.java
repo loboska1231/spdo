@@ -10,5 +10,7 @@ public record StageRequest(
         @NotNull StageType type,
         @NotNull @Min(4) Integer durationHours,
         @NotNull @Min(1) Integer orderNumber,
-        @NotNull @Min(0) Integer requiredEmployees
+        @NotNull @Min(0) Integer requiredEmployees,
+        Integer baseHours,
+        Integer extraEmployees
 ) {}

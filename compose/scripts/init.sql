@@ -1,8 +1,3 @@
--- Resource Planner / PostgreSQL
--- Schema for the five JPA entities from resource-planner-service-implementation.
--- Run against an empty database (POSTGRES_DB=db).
--- No DROP statements: existing tables are never overwritten.
-
 BEGIN;
 
 -- 1. Lifecycle

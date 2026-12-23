@@ -2,6 +2,8 @@ export type StageType = 'WORK' | 'MAINTENANCE'
 export type MachineStatus =
   'WORKING' | 'MAINTENANCE' | 'RESERVE' | 'WAITING_RESOURCE' | 'INACTIVE'
 export interface StageRequest {
+  baseHours?: number
+  extraEmployees?: number
   name: string
   type: StageType
   durationHours: number
@@ -20,6 +22,8 @@ export interface Lifecycle {
   stages: Stage[]
 }
 export interface Machine {
+  archived?: boolean
+  registeredAt?: string | null
   id: number
   name: string
   status: MachineStatus
@@ -29,6 +33,8 @@ export interface Machine {
   lifecycleId: number
 }
 export interface StageHistory {
+  reserve?: boolean
+  stageId?: number | null
   id: number
   stageName: string
   startedAt: string
